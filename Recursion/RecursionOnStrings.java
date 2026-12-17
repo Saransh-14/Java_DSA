@@ -51,7 +51,7 @@ public class RecursionOnStrings{
 
 //MAIN FUNCTION
     public static void main(String[] args){
-        solveTower(3,'A','B','C');
+        // solveTower(3,'A','B','C');
     }
 
 

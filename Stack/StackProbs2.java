@@ -1,4 +1,4 @@
-import java.util.Arrays;
+// import java.util.Arrays;
 import java.util.Stack;
 public class StackProbs2{
 //NEXT GREATER ELEMENT USING STACK

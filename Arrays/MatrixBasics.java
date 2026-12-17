@@ -17,6 +17,7 @@ public class MatrixBasics{
                 matrix[i][j] = input.nextInt();
             }
         }
+        input.close();
         return matrix;
     }
 
@@ -79,7 +80,8 @@ public class MatrixBasics{
     public static void Rotate90(int[][] matrix){
         int row = matrix.length;
         int column = matrix[0].length;
-        int end = column-1, temp;
+        // int end = column-1, 
+        int temp;
         //TRANSPOSING
         for(int i = 0;i<row;i++){
             for (int j = i;j<column;j++){
@@ -102,7 +104,8 @@ public class MatrixBasics{
     public static void RotateAnti90(int[][] matrix){
         int row = matrix.length;
         int column = matrix[0].length;
-        int end = column-1, temp;
+        // int end = column-1, 
+        int temp;
         //TRANSPOSING
         for(int i = 0;i<row;i++){
             for (int j = i;j<column;j++){
@@ -123,7 +126,8 @@ public class MatrixBasics{
 
 //PERFORMING STAIRCASE SEARCH ON MATRIX
     public static boolean StaircaseSearch(int[][] matrix, int target){
-        int row = matrix.length, column = matrix[0].length;
+        // int row = matrix.length, 
+        int column = matrix[0].length;
         int i = 0, j = column-1;
         while (i<matrix.length && j>=0){
             int initial = matrix[i][j];

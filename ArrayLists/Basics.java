@@ -1,4 +1,4 @@
-// package Java_DSA.ArrayLists;
+package Java_DSA.ArrayLists;
 import java.util.ArrayList;
 
 public class Basics {

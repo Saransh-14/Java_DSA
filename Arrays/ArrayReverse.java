@@ -13,7 +13,7 @@ public class ArrayReverse{
 
     public static void main(String[] args){
         int[] arr = {15};
-        int start=0, end=(arr.length-1), temp, i=0;
+        int start=0, end=(arr.length-1), temp;// i=0;
 
         System.out.println("Initial Array:");
         PrintArr(arr);
