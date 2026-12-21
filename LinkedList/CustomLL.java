@@ -211,19 +211,68 @@ public class CustomLL{
         return dummy.next;
     }
 
+//MERGE SORT ON LINKED LIST
+    public Node mergeSort(Node head){
+
+        if (head==null || head.next==null){
+            return head;
+        }
+
+        Node slow = head;
+        Node fast = head.next;
+        while (fast!=null && fast.next!=null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        Node mid = slow;
+        Node rightHead = mid.next;
+        mid.next = null;
+        Node newLhead = mergeSort(head);
+        Node newRhead = mergeSort(rightHead);
+
+        return merge(newLhead, newRhead);
+
+    }
+
+    public Node merge(Node lHead, Node rHead){
+        Node result = new Node(-1);
+        Node temp = result;
+
+        while(lHead != null && rHead != null){
+            if (lHead.data<rHead.data){
+                temp.next = lHead;
+                lHead = lHead.next;
+                temp = temp.next;
+            }else{
+                temp.next = rHead;
+                rHead = rHead.next;
+                temp = temp.next;
+
+            }
+        }
+        if (lHead!=null) temp.next = lHead;
+        if (rHead!=null) temp.next = rHead;
+
+        return result.next;
+
+    }
+
 //MAIN METHOD
     public static void main(String[] args) {
         CustomLL list1 = new CustomLL();
-        list1.insert(1);
-        list1.insert(3);
-        list1.insert(5);
+        list1.insert(100);
+        list1.insert(39);
+        list1.insert(52);
 
         // CustomLL list2 = new CustomLL();
-        list1.insert(2);
-        list1.insert(4);
-        list1.insert(6);
+        list1.insert(43);
+        list1.insert(77);
+        list1.insert(32);
+        list1.insert(34);
+        list1.insert(12);
+        list1.insert(62);
 
-        list1.tail.next = list1.head.next.next;
+        // list1.tail.next = list1.head.next.next;
 
         // System.out.print("List 1: "); 
         // list1.display(list1.head); // 1 -> 3 -> 5 -> END
@@ -234,10 +283,11 @@ public class CustomLL{
         // // mergeList call kiya aur return wale head ko resultList ke head mein daal diya
         // resultList.head = resultList.mergeList(list1.head, list2.head);
 
-        System.out.print(list1.findCycle(list1.head));
-        list1.removeCycle(list1.head);
-        System.out.print(list1.findCycle(list1.head));
-        list1.display(list1.head); // Expected Output: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> END
+        // System.out.print(list1.findCycle(list1.head));
+        // list1.removeCycle(list1.head);
+        // System.out.print(list1.findCycle(list1.head));
+        // list1.mergeSort(list1.head);
+        list1.display(list1.mergeSort(list1.head)); // Expected Output: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> END
     }
     
 }
