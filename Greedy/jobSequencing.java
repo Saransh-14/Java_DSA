@@ -1,55 +1,68 @@
-package Java_DSA.Greedy;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-
+// import java.util.Collections;
 public class jobSequencing {
     /*
-    You are given n jobs with their start and end times. Select the maximum number of activities that can be 
-    performed by a single person, assuming that the person can only work on a single activity at a time.
-    ACTIVITIES ARE SORTED ACCORDING TO END TIME AND IF NOT THEN GO AHEAD AND DO IT.
+     * PROBLEM:
+     * Given an array of jobs where every job has a deadline and a profit if the job
+     * is finished
+     * before the deadline. It is also given that every job takes a single unit of
+     * time, so the
+     * minimum possible deadline for any job is 1. Maximize the total profit if only
+     * one job
+     * can be scheduled at a time.
      */
 
-    public static void jobSequence(int[] start, int[] end){
-        ArrayList<String> result = new ArrayList<>();
+    /*
+     * APPROACH:
+     * Since the time required to complete every job is 1 therefore, in order to
+     * maximize the profit we
+     * will be required to pick the jobs with maximum profit at every point of time.
+     * To achieve this goal we need to sort the jobs in descending order of profit.
+     */
 
-        //sorting
-        int[][] jobs = new int[start.length][3];
-        for (int i=0; i<start.length; i++){
-            jobs[i][0] = i;
-            jobs[i][1] = start[i];
-            jobs[i][2] = end[i];
+    //CREATING A JOB CLASS
+    static class job {
+        int deadline;
+        int profit;
+        char name;
+
+        public job(int deadline, int profit, char name) {
+            this.deadline = deadline;
+            this.name = name;
+            this.profit = profit;
         }
-        //lambda function for sorting
-        Arrays.sort(jobs, Comparator.comparingDouble(o -> o[2]));
+    }
+    //FUNCTION USED TO SEQUENCE JOBS
+    public static ArrayList<Character> sequenceJob(int[][] jobInfo) {
+        //CREATING A JOB CLASS ARRAY FROM THE 2D ARRAY PROVIDED CONTAINING THE JOB INFO
+        job[] jobs = new job[jobInfo.length];
+        for (int i = 0; i < jobInfo.length; i++) {
+            jobs[i] = new job(jobInfo[i][0], jobInfo[i][1], (char) ('A' + i));
+        }
 
-        //PRINTING SORTED MATRIX
-        // for (int i=0;i<start.length; i++){
-        //     for (int j=0; j<3; j++){
-        //         System.out.print(jobs[i][j]+" ");
-        //     }
-        //     System.out.println();
-        // }
+        //SORTING THE JOBS IN DESCENDING ORDER OF PROFIT
+        Arrays.sort(jobs, (obj1, obj2) -> obj2.profit-obj1.profit);
 
-        //sequencing
-        result.add("J"+jobs[0][0]);
-        int prevJob = jobs[0][0];
-        for (int i=1; i<start.length; i++){
-            if (jobs[i][1]>=jobs[prevJob][2]){
-                result.add("J"+jobs[i][0]);
-                prevJob = jobs[i][0];
+        //SEQUENCING 
+        ArrayList<Character> result = new ArrayList<>();
+        int time = 0;
+        for (int i=0; i<jobs.length; i++){
+            job currJob = jobs[i];
+            if (currJob.deadline > time){
+                time++;
+                result.add(currJob.name);
             }
         }
 
-        //printing
-        System.out.println("Total Jobs Selected are:- "+result.size());
-        System.out.println("Namely: "+result);
-    }
-//MAIN
-    public static void main(String[] args){
-        int start[] = {1,3,0,5,8,5};
-        int end[] = {2,4,6,7,9,9};
+        return result;
 
-        jobSequence(start, end);
+    }
+
+    public static void main(String[] args) {
+        int[][] jobInfo = { { 4, 20 }, { 1, 10 }, { 1, 40 }, { 1, 30 } };
+
+        System.out.println(sequenceJob(jobInfo));
+
     }
 }

@@ -1,4 +1,4 @@
-public class BinarySearch{
+public class ArrayBinarySearch{
 //BASIC BINARY SEARCH LOGIC
     public static int binarysearch(int[] arr, int target){
         int low=0, high=arr.length-1;

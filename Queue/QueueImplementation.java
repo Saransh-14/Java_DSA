@@ -1,6 +1,6 @@
 import java.util.Stack;
 
-public class Implementation {
+public class QueueImplementation {
 //USING ARRAY
     static class Queue_a{
         static int arr[];
